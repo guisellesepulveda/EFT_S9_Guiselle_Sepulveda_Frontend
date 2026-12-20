@@ -1,0 +1,8 @@
+{
+  "report-dir": "coverage/e2e",
+  "temp-dir": ".nyc_output",
+  "reporter": ["text", "text-summary", "html", "lcov", "json-summary"],
+  "include": ["src/**/*.{js,jsx}"],
+  "exclude": ["src/mocks/**", "src/test-utils/**", "src/**/__tests__/**", "src/**/*.test.{js,jsx}", "src/setupTests.js"],
+  "extension": [".js", ".jsx"]
+}

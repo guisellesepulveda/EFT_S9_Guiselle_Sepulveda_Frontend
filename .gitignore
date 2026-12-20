@@ -1,0 +1,41 @@
+# Dependencias
+node_modules/
+
+# Builds y reportes
+dist/
+dist-e2e/
+dist-ssr/
+coverage/
+.nyc_output/
+
+# Cypress (artefactos generados)
+cypress/videos/
+cypress/screenshots/
+cypress/downloads/
+
+# Variables de entorno
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Editores
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Entregables y caché
+*.zip
+.eslintcache
+
+# Importante: NO se ignoran public/mockServiceWorker.js ni docs/capturas/

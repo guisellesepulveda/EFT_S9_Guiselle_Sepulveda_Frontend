@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Lecturas para Todos">
+  <rect width="64" height="64" rx="14" fill="#14444f"/>
+  <path d="M12 20c7-3 14-3 20 2v26c-6-5-13-5-20-2z" fill="#fbf7ef"/>
+  <path d="M52 20c-7-3-14-3-20 2v26c6-5 13-5 20-2z" fill="#f3e9d6"/>
+  <path d="M40 10c6 0 10 4 10 10-6 0-10-4-10-10z" fill="#e0a43a"/>
+</svg>

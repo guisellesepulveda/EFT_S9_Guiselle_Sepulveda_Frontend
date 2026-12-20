@@ -1,0 +1,86 @@
+{
+  "name": "lecturas-para-todos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sistema de visualización de préstamos y disponibilidad de copias para la biblioteca \"Lecturas para Todos\" — Evaluación Final Transversal, Desarrollo Frontend II (PFY2202), Duoc UC.",
+  "author": "Guiselle Sepúlveda Bustos",
+  "license": "UNLICENSED",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0",
+    "npm": ">=10"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "build:e2e": "cross-env CYPRESS_COVERAGE=true vite build --outDir dist-e2e",
+    "preview:e2e": "vite preview --outDir dist-e2e --port 4173 --strictPort",
+    "lint": "eslint . --max-warnings 0",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "cy:run": "cypress run",
+    "e2e": "npm run build:e2e && start-server-and-test preview:e2e http://localhost:4173 cy:run",
+    "e2e:open": "npm run build:e2e && start-server-and-test preview:e2e http://localhost:4173 \"cypress open --e2e --browser electron\"",
+    "coverage:e2e": "nyc report && nyc check-coverage --lines 70 --statements 70",
+    "capturas": "npm run build && start-server-and-test \"vite preview --port 4173 --strictPort\" http://localhost:4173 \"cypress run --spec cypress/capturas/capturas.cy.js --config specPattern=cypress/capturas/**/*.cy.js,screenshotsFolder=docs/capturas,trashAssetsBeforeRuns=false\"",
+    "verify": "npm run lint && npm run test:coverage && npm run e2e && npm run coverage:e2e && npm run build",
+    "zip": "node scripts/zip.mjs"
+  },
+  "msw": {
+    "workerDirectory": [
+      "public"
+    ]
+  },
+  "dependencies": {
+    "@reduxjs/toolkit": "2.16.0",
+    "msw": "2.15.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-redux": "9.3.1",
+    "react-router": "7.18.8"
+  },
+  "devDependencies": {
+    "@babel/core": "7.29.21",
+    "@babel/preset-env": "7.29.20",
+    "@babel/preset-react": "7.29.17",
+    "@cypress/code-coverage": "4.1.3",
+    "@eslint/js": "9.39.5",
+    "@jridgewell/sourcemap-codec": "1.6.0",
+    "@tailwindcss/vite": "4.3.5",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/jest-dom": "6.9.1",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.15",
+    "@vitejs/plugin-react": "6.3.1",
+    "archiver": "7.0.1",
+    "babel-jest": "30.5.2",
+    "babel-plugin-transform-vite-meta-env": "1.0.3",
+    "cross-env": "10.1.0",
+    "cypress": "16.6.0",
+    "eslint": "9.39.5",
+    "eslint-plugin-cypress": "6.4.4",
+    "eslint-plugin-jest": "29.18.2",
+    "eslint-plugin-jsx-a11y": "6.10.2",
+    "eslint-plugin-react": "7.37.5",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.15.0",
+    "identity-obj-proxy": "3.0.0",
+    "istanbul-lib-instrument": "6.0.3",
+    "jest": "30.5.2",
+    "jest-environment-jsdom": "30.5.2",
+    "jest-fixed-jsdom": "0.0.11",
+    "nyc": "18.0.0",
+    "start-server-and-test": "3.0.13",
+    "tailwindcss": "4.3.5",
+    "vite": "8.4.4",
+    "vite-plugin-istanbul": "9.0.1"
+  },
+  "allowScripts": {
+    "cypress@16.6.0": true,
+    "msw@2.15.0": true,
+    "@parcel/watcher@2.6.0": false,
+    "fsevents@2.3.3": false
+  }
+}
